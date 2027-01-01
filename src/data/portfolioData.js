@@ -25,7 +25,7 @@ export const profile = {
     avatar: profileImg,
   },
   resumeUrl: resumePdf,
-  resumeFileName: "Rishabh_Raj_Resume.pdf",
+  resumeFileName: "Rishabh_Raj.pdf",
   socials: {
     github: "https://github.com/rishabh137",
     linkedin: "https://www.linkedin.com/in/rishabhi/",

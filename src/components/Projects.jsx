@@ -100,29 +100,44 @@ const Projects = () => {
         </div>
 
         <div className="projects-grid">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project) => {
+            const cardUrl = project.liveUrl || project.githubUrl;
+            const displayUrl = project.liveUrl
+              ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+              : project.githubUrl
+                ? project.githubUrl.replace(/^https?:\/\//, "")
+                : "internal-tool / clerisy";
+
+            return (
             <article key={project.id} className="card project-card">
+              <div className="browser-chrome">
+                <div className="browser-dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                {cardUrl ? (
+                  <a
+                    href={cardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="browser-url browser-url-link mono"
+                    title={`Open ${displayUrl} in a new tab`}
+                  >
+                    <span>{displayUrl}</span>
+                    <Icon name="arrow-up-right" size={12} />
+                  </a>
+                ) : (
+                  <span className="browser-url mono">{displayUrl}</span>
+                )}
+              </div>
+
               <button
                 type="button"
                 className="project-media-btn"
                 onClick={() => setSelected(project)}
                 aria-label={`Inspect ${project.title} details`}
               >
-                <div className="browser-chrome">
-                  <div className="browser-dots" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <span className="browser-url mono">
-                    {project.liveUrl
-                      ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
-                      : project.githubUrl
-                        ? `github.com/rishabh137/${project.id}`
-                        : "internal-tool / clerisy"}
-                  </span>
-                </div>
-
                 <div className="project-media">
                   {project.image ? (
                     <img
@@ -192,7 +207,8 @@ const Projects = () => {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
 
