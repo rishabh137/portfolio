@@ -1,6 +1,6 @@
 import codexImg from "../components/images/codex.png";
-import talkwaveImg from "../components/images/talkwave.png";
-import recipeverseImg from "../components/images/recipeverse.png";
+import talkwaveImg from "../components/images/talkwave.jpg";
+import recipeverseImg from "../components/images/recipeverse.jpg";
 import profileImg from "../components/images/profile-new.jpg";
 import resumePdf from "../components/images/Rishabh_Raj.pdf";
 
